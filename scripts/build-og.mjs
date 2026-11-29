@@ -43,19 +43,20 @@ await sharp(path.join(GAMES, 'the-taco/01-street.png'))
   .toFile(heroDest);
 report.push(`ok   src/assets/hero-street.png 1920x812`);
 
-await writeFile(path.join(PUBLIC, 'favicon.svg'), svgIcon);
-report.push('ok   favicon.svg');
-
-await sharp(Buffer.from(svgIcon), { density: 32 * (512 / 32) * 2 })
-  .resize(512, 512)
-  .png()
-  .toFile(path.join(PUBLIC, 'icon-512.png'));
-report.push('ok   icon-512.png');
-
-await sharp(Buffer.from(svgIcon), { density: 32 * (180 / 32) * 2 })
-  .resize(180, 180)
-  .png()
-  .toFile(path.join(PUBLIC, 'apple-touch-icon.png'));
-report.push('ok   apple-touch-icon.png');
+// Icons are generated from src/assets/brand/offscript-mark.png.
+// Run the icon block below only when the brand mark is missing, so a
+// hand-placed favicon.svg / icon files are not overwritten by the build.
+const faviconDest = path.join(PUBLIC, 'favicon.svg');
+const icon512 = path.join(PUBLIC, 'icon-512.png');
+const touch = path.join(PUBLIC, 'apple-touch-icon.png');
+try {
+  await stat(icon512);
+  report.push('keep icon-512.png');
+} catch {
+  await writeFile(faviconDest, svgIcon);
+  await sharp(Buffer.from(svgIcon), { density: 32 * (512 / 32) * 2 }).resize(512, 512).png().toFile(icon512);
+  await sharp(Buffer.from(svgIcon), { density: 32 * (180 / 32) * 2 }).resize(180, 180).png().toFile(touch);
+  report.push('ok   generated fallback icons');
+}
 
 console.log(report.join('\n'));

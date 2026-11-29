@@ -330,20 +330,24 @@ table {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
-.wordmark__mark {
-  width: 11px;
-  height: 11px;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 58% 100%, 0 100%);
+.wordmark__logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
   flex: none;
 }
 
 .wordmark__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 
 .wordmark__sub {
@@ -352,13 +356,18 @@ table {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
-  padding-top: 3px;
+  font-weight: 400;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .wordmark__sub {
     display: none;
   }
+}
+
+.wordmark--footer .wordmark__logo {
+  width: 30px;
+  height: 30px;
 }
 
 .site-nav {
