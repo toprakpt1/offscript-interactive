@@ -125,7 +125,7 @@ time estimate, and a related-articles sidebar.
 | Field | State | Notes |
 | --- | --- | --- |
 | `links.itch` | set | <https://toprakpt1.itch.io> |
-| `links.github` | **empty** | Fill in to show GitHub in the footer. Hidden while empty. |
+| `links.github` | set | Repository URL, shown in the footer. |
 | `links.email` | **empty** | Fill in to show Contact in the footer and the privacy page. Hidden while empty. |
 | `developer` | set | Shown on the About page. |
 | `analytics.goatcounterCode` | from env | See below. |
@@ -286,7 +286,7 @@ Netlify adds gzip/brotli and long-lived cache headers for `/_astro/*` and `/font
 
 ## Known limitations / next steps
 
-- `links.email` and `links.github` are empty — fill them in `src/config.ts`.
+- `links.email` is empty — fill it in `src/config.ts` to show the Contact link.
 - Analytics is live under the GoatCounter code `toprak`. After the first deploy, load the site
   once and check the dashboard at <https://toprak.goatcounter.com> shows a page view.
 - Search Console verification and sitemap submission are manual, post-deploy steps.

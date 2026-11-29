@@ -16,8 +16,7 @@ export const SITE = {
 
   links: {
     itch: 'https://toprakpt1.itch.io',
-    /** TODO: GitHub profile URL, left empty so the footer never shows a dead link. */
-    github: '',
+    github: 'https://github.com/toprakpt1/offscript-interactive',
     /** TODO: contact e-mail address. */
     email: '',
   },
