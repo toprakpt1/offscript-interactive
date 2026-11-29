@@ -17,8 +17,7 @@ export const SITE = {
   links: {
     itch: 'https://toprakpt1.itch.io',
     github: 'https://github.com/toprakpt1/offscript-interactive',
-    /** TODO: contact e-mail address. */
-    email: '',
+    email: 'offscriptinteractive@gmail.com',
   },
 
   analytics: {
