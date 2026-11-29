@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { breadcrumb } from '../lib/schema';
+---
+
+<BaseLayout
+  title="About | Offscript Interactive"
+  description="Offscript Interactive is Toprak Talha Karcılar: a solo developer making short, atmospheric games in Godot for Windows, Linux and Android."
+  path="/about/"
+  ogImage="/og/home.jpg"
+  ogAlt="A dark street at night with a single pool of flashlight in front of a taco stand."
+  jsonLd={[
+    breadcrumb([
+      { name: 'Home', href: '/' },
+      { name: 'About', href: '/about/' },
+    ]),
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">About</span>
+    </nav>
+
+    <header class="page-intro">
+      <h1>About Offscript Interactive</h1>
+      <p class="lede">
+        A one-person studio making small games that take place in one room, one street or one
+        night.
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="story-heading">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            <strong>I am an independent game developer</strong> creating games and interactive
+            experiences from scratch. That means the systems, the level geometry, the lighting, the
+            sound design, the interface, and the build that ends up on itch.io all come from the
+            same pair of hands.
+          </p>
+          <p>
+            The studio name is the working method. Most horror games follow a script: something
+            jumps out, you run, you survive or you do not. These ones would rather put you behind a
+            counter at 01:00, or in a hallway you have already walked nine times, and let the
+            ordinary part of the scene do the work.
+          </p>
+          <p>
+            Every game here is short. Not because there is nothing to say, but because a small
+            space that is built properly is harder to forget than a large one that is not.
+          </p>
+        </div>
+
+        <dl class="deflist">
+          <div>
+            <dt>Developer</dt>
+            <dd>{SITE.developer}</dd>
+          </div>
+          <div>
+            <dt>Studio</dt>
+            <dd>Independent, solo</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Godot, plus a custom engine for 1MB</dd>
+          </div>
+          <div>
+            <dt>Platforms</dt>
+            <dd>Windows, Linux, Android</dd>
+          </div>
+          <div>
+            <dt>Generative AI</dt>
+            <dd>None used in any game</dd>
+          </div>
+          <div>
+            <dt>Where to play</dt>
+            <dd><a class="link" href={SITE.links.itch} target="_blank" rel="noopener">itch.io</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="where-heading">
+      <div class="section-head">
+        <h2 id="where-heading">Where to start</h2>
+      </div>
+
+      <div class="prose mt-4">
+        <p>
+          If you want the shortest and strangest one, start with{' '}
+          <a href="/games/1mb/">1MB</a>: a procedural horror game that fits in a single megabyte.
+          If you want something you can play with the lights off in one sitting, take{' '}
+          <a href="/games/the-taco/">The Taco (Remastered)</a>. If you would rather be tested than
+          chased, <a href="/games/anomaly-shift/">Anomaly Shift</a> is the anomaly detection one.
+        </p>
+        <p>
+          All three are name your own price on itch.io. If a game gives you a good hour, you can
+          leave something for the next one.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import { NAV, SITE } from '../config';
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="/">
+      <span class="wordmark__mark" aria-hidden="true"></span>
+      <span class="wordmark__name">Offscript</span>
+      <span class="wordmark__sub">Interactive</span>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a
+          class="site-nav__link"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        class="site-nav__external"
+        href={SITE.links.itch}
+        target="_blank"
+        rel="noopener"
+        data-goatcounter-click="itch-profile"
+      >
+        itch.io <span aria-hidden="true">&#8599;</span>
+      </a>
+    </nav>
+  </div>
+</header>

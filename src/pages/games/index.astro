@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameRow from '../../components/GameRow.astro';
+import { GAMES } from '../../data/games';
+import { breadcrumb, itemList } from '../../lib/schema';
+---
+
+<BaseLayout
+  title="Games | Offscript Interactive"
+  description="Every Offscript Interactive game in one place: The Taco (Remastered), Anomaly Shift and 1MB. PSX-style horror and anomaly detection, free to try on itch.io."
+  path="/games/"
+  ogImage="/og/games.jpg"
+  ogAlt="The taco stand from The Taco, lit from inside against a black street."
+  jsonLd={[
+    itemList(GAMES, 'Games by Offscript Interactive'),
+    breadcrumb([
+      { name: 'Home', href: '/' },
+      { name: 'Games', href: '/games/' },
+    ]),
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Games</span>
+    </nav>
+
+    <header class="page-intro">
+      <h1>Games</h1>
+      <p class="lede">
+        Three short games about places that are almost right: a taco stand after midnight, a house
+        that changes while you sleep, and a facility under the ground. All of them are on itch.io
+        as name your own price.
+      </p>
+    </header>
+
+    <section class="section section--tight" aria-label="All games">
+      <div class="game-list">
+        {GAMES.map((game) => <GameRow game={game} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="note-heading">
+      <div class="section-head">
+        <h2 id="note-heading">How the games are made</h2>
+      </div>
+      <div class="prose mt-4">
+        <p>
+          Each game is built around one idea and one place. There is no open world and no second
+          act that goes somewhere else: the space you start in is the space you finish in, and the
+          work goes into making that space feel like it is hiding something.
+        </p>
+        <p>
+          That also keeps the scope honest. A short game can be finished, tested on a mid-range
+          laptop and a cheap phone, and released while the idea is still sharp. If you want the
+          longer version of that argument, the journal has{' '}
+          <a href="/journal/short-indie-horror-games/">a piece on what to look for in short indie
+          horror games</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

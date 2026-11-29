@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="/">
+          <span class="wordmark__mark" aria-hidden="true"></span>
+          <span class="wordmark__name">Offscript Interactive</span>
+        </a>
+        <p class="site-footer__tagline">
+          Small atmospheric games, built from scratch by one developer.
+        </p>
+      </div>
+
+      <nav class="site-footer__links" aria-label="Elsewhere">
+        <a href={SITE.links.itch} target="_blank" rel="noopener">itch.io</a>
+        {SITE.links.github && (
+          <a href={SITE.links.github} target="_blank" rel="noopener">GitHub</a>
+        )}
+        {SITE.links.email && <a href={`mailto:${SITE.links.email}`}>Contact</a>}
+        <a href="/journal/">Journal</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>&copy; {new Date().getFullYear()} {SITE.name}</span>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>

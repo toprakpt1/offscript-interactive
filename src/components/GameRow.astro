@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { gamePath, type Game } from '../data/games';
+
+interface Props {
+  game: Game;
+  featured?: boolean;
+  showIndex?: boolean;
+}
+
+const { game, featured = false, showIndex = true } = Astro.props;
+const href = gamePath(game);
+---
+
+<article class:list={['game-row', featured && 'game-row--featured']}>
+  <div class="game-row__cover">
+    <Image
+      src={game.cover.src}
+      alt={game.cover.alt}
+      widths={[360, 720]}
+      sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 860px) 168px, 216px"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="game-row__body">
+    <h3 class="game-row__title">
+      <a href={href}>
+        {game.name}
+        {game.edition && <span class="game-row__edition">{game.edition}</span>}
+        <span class="game-row__arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </h3>
+
+    <p class="game-row__summary">{game.summary}</p>
+
+    <p class="meta">
+      <span class:list={['status', game.status === 'Released' && 'status--live']}>
+        {game.status}
+      </span>
+      <span aria-hidden="true">&middot;</span>{game.genre}
+      <span aria-hidden="true">&middot;</span>{game.platforms.join(', ')}
+      <span aria-hidden="true">&middot;</span>{game.price}
+    </p>
+  </div>
+
+  {showIndex && (
+    <div class="game-row__aside" aria-hidden="true">
+      {game.index}
+    </div>
+  )}
+</article>

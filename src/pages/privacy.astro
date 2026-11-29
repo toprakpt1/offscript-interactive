@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { breadcrumb } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Privacy | Offscript Interactive"
+  description="How offscript-interactive.netlify.app handles data: no cookies, no advertising trackers, and cookieless aggregate analytics only."
+  path="/privacy/"
+  ogImage="/og/home.jpg"
+  ogAlt="Offscript Interactive privacy policy."
+  jsonLd={[
+    breadcrumb([
+      { name: 'Home', href: '/' },
+      { name: 'Privacy', href: '/privacy/' },
+    ]),
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Privacy</span>
+    </nav>
+
+    <header class="page-intro">
+      <h1>Privacy</h1>
+      <p class="lede">
+        This site is a static page. There is no account system, no newsletter and no comment
+        section, so there is very little to collect.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="prose">
+        <h2>What this site does not do</h2>
+        <ul>
+          <li>No cookies are set.</li>
+          <li>No advertising networks or social media pixels are loaded.</li>
+          <li>No personal data is sold, shared or profiled.</li>
+          <li>No fonts, scripts or images are loaded from third parties other than the ones below.</li>
+        </ul>
+
+        <h2>Hosting</h2>
+        <p>
+          The site is served by Netlify, which keeps standard server logs (IP address, requested
+          page, user agent) for security and reliability. Those logs are handled by Netlify under
+          its own privacy policy.
+        </p>
+
+        <h2>Analytics</h2>
+        <p>
+          This site uses GoatCounter, a cookieless, privacy-friendly counter. It records page
+          views, referrers, screen size and country from the request itself. It does not
+          fingerprint you, does not track you across other sites, and does not store anything on
+          your device. Outbound clicks to the itch.io pages are counted the same way, as
+          anonymous events.
+        </p>
+
+        <h2>Downloads</h2>
+        <p>
+          Every download happens on itch.io, not here. Once you follow a game link, itch.io's own
+          terms and privacy policy apply.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          {SITE.links.email ? (
+            <>Questions about this policy can go to <a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>.</>
+          ) : (
+            <>Questions about this policy can go to the studio through{' '}
+            <a href={SITE.links.itch} target="_blank" rel="noopener">the itch.io profile</a>.</>
+          )}
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

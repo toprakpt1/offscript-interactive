@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameRow from '../components/GameRow.astro';
+import { GAMES } from '../data/games';
+import { itemList, website } from '../lib/schema';
+import hero from '../assets/hero-street.png';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const jsonLd = [website(), itemList(GAMES, 'Games by Offscript Interactive')];
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Offscript Interactive — Independent Games, Original Experiences"
+  description="Offscript Interactive makes short, atmospheric indie games: PSX-style psychological horror and anomaly detection games for Windows, Linux and Android."
+  path="/"
+  ogImage="/og/home.jpg"
+  ogAlt="A dark street at night with a single pool of flashlight in front of a taco stand."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={hero}
+        alt="A dark street at night with a single pool of flashlight on the ground, the taco stand glowing in the distance."
+        widths={[960, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="wrap hero__inner">
+      <h1>
+        <span>Independent games.</span>
+        <span>Original experiences.</span>
+      </h1>
+
+      <div class="hero__lower">
+        <div class="hero__copy">
+          <p class="lede">
+            I create atmospheric indie games and interactive experiences. Every build starts from
+            an empty project and ends on itch.io, playable on Windows, Linux and Android.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/games/">
+              See the games <span class="btn__arrow" aria-hidden="true">&#8594;</span>
+            </a>
+            <a class="text-link" href="/journal/">
+              Read the journal <span aria-hidden="true">&#8594;</span>
+            </a>
+          </div>
+        </div>
+        <p class="hero__facts">3 games &middot; No generative AI</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--first" aria-labelledby="games-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="games-heading">Games</h2>
+        <p class="meta">03 titles</p>
+      </div>
+
+      <div class="game-list">
+        {GAMES.map((game) => <GameRow game={game} />)}
+      </div>
+
+      <div class="section-foot">
+        <a class="text-link" href="/games/">All games, with details <span aria-hidden="true">&#8594;</span></a>
+        <a
+          class="text-link"
+          href="https://toprakpt1.itch.io"
+          target="_blank"
+          rel="noopener"
+          data-goatcounter-click="itch-profile"
+        >
+          itch.io profile <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-heading">About</h2>
+      </div>
+
+      <div class="about-grid mt-4">
+        <div class="about-copy">
+          <p>
+            <strong>Offscript Interactive</strong> is a one-person studio. I am an independent game
+            developer creating games and interactive experiences from scratch: the code, the
+            geometry, the lighting, the sound, and the parts nobody is supposed to notice.
+          </p>
+          <p>
+            The games here are short on purpose. A night shift at a taco stand. A house you walk
+            fifteen times. A facility you were sent down to seal. Small spaces, built carefully,
+            designed to be finished in one sitting and thought about afterwards.
+          </p>
+          <p>No generative AI was used to make any of them.</p>
+        </div>
+
+        <dl class="deflist">
+          <div>
+            <dt>Studio</dt>
+            <dd>Independent, solo</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Godot, plus a custom engine for 1MB</dd>
+          </div>
+          <div>
+            <dt>Games</dt>
+            <dd>Three, all on itch.io</dd>
+          </div>
+          <div>
+            <dt>AI</dt>
+            <dd>None used</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="journal-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="journal-heading">Game journal</h2>
+        <p class="meta">04 articles</p>
+      </div>
+
+      <div class="journal-list">
+        {posts.slice(0, 4).map((post) => (
+          <article class="journal-row">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time>
+            <div>
+              <h3><a href={`/journal/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-foot">
+        <a class="text-link" href="/journal/">All articles <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

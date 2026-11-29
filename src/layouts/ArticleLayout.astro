@@ -1,0 +1,106 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { Game } from '../data/games';
+import { gamePath } from '../data/games';
+import { article, breadcrumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  seoTitle?: string;
+  description: string;
+  path: string;
+  published: Date;
+  updated?: Date;
+  minutes: number;
+  related?: { title: string; href: string }[];
+  game?: Game;
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  path,
+  published,
+  updated,
+  minutes,
+  related = [],
+  game,
+} = Astro.props;
+
+const jsonLd = [
+  article({ title, description, path, published, updated }),
+  breadcrumb([
+    { name: 'Home', href: '/' },
+    { name: 'Journal', href: '/journal/' },
+    { name: title, href: path },
+  ]),
+];
+
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const readable = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={seoTitle ?? `${title} | Offscript Interactive`}
+  description={description}
+  path={path}
+  ogImage="/og/journal.jpg"
+  ogAlt={title}
+  type="article"
+  jsonLd={jsonLd}
+  publishedTime={iso(published)}
+  modifiedTime={iso(updated ?? published)}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="/journal/">Journal</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+
+    <article class="article">
+      <header class="article__head">
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+        <p class="article__meta">
+          <time datetime={iso(published)}>{readable(published)}</time>
+          <span>{minutes} min read</span>
+        </p>
+      </header>
+
+      <div class="article-layout">
+        <div class="prose">
+          <slot />
+        </div>
+
+        <aside class="article-aside">
+          {game && (
+            <div>
+              <h2>Play the game</h2>
+              <p>
+                <a href={gamePath(game)}>{game.name}</a>
+                {game.edition && ` (${game.edition})`} — {game.genre}.
+              </p>
+            </div>
+          )}
+          {related.length > 0 && (
+            <div>
+              <h2>Keep reading</h2>
+              <ul class="related-list">
+                {related.map((entry) => (
+                  <li>
+                    <a href={entry.href}>{entry.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

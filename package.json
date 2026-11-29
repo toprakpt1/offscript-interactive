@@ -1,0 +1,24 @@
+{
+  "name": "offscript-interactive",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offscript Interactive — independent games and interactive experiences.",
+  "scripts": {
+    "assets": "node scripts/fetch-assets.mjs",
+    "og": "node scripts/build-og.mjs",
+    "prebuild": "node scripts/build-og.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs dist"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6"
+  }
+}

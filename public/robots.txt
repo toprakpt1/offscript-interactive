@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://offscript-interactive.netlify.app/sitemap-index.xml

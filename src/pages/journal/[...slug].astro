@@ -1,0 +1,48 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { gameBySlug } from '../../data/games';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal');
+
+  return posts.map((post) => {
+    const related = posts
+      .filter((other) => other.id !== post.id)
+      .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+      .slice(0, 3)
+      .map((other) => ({ title: other.data.title, href: `/journal/${other.id}/` }));
+
+    return {
+      params: { slug: post.id },
+      props: { post, related },
+    };
+  });
+}
+
+type Props = {
+  post: CollectionEntry<'journal'>;
+  related: { title: string; href: string }[];
+};
+
+const { post, related } = Astro.props as Props;
+
+const { Content } = await render(post);
+const words = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 220));
+const game = post.data.game ? gameBySlug(post.data.game) : undefined;
+---
+
+<ArticleLayout
+  title={post.data.title}
+  seoTitle={post.data.seoTitle}
+  description={post.data.description}
+  path={`/journal/${post.id}/`}
+  published={post.data.date}
+  updated={post.data.updated}
+  minutes={minutes}
+  related={related}
+  game={game}
+>
+  <Content />
+</ArticleLayout>

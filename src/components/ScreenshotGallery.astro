@@ -1,0 +1,38 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Shot } from '../data/games';
+
+interface Props {
+  shots: Shot[];
+  label: string;
+}
+
+const { shots, label } = Astro.props;
+
+const large = await Promise.all(
+  shots.map((shot) => getImage({ src: shot.src, width: 1600, format: 'webp', quality: 84 })),
+);
+---
+
+<ul class="shots" aria-label={label}>
+  {shots.map((shot, i) => (
+    <li>
+      <button
+        type="button"
+        class="shot-btn"
+        data-lightbox
+        data-full={large[i].src}
+        data-alt={shot.alt}
+      >
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1180px) 46vw, 555px"
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    </li>
+  ))}
+</ul>

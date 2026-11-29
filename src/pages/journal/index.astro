@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumb, linkList } from '../../lib/schema';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Game Journal | Offscript Interactive"
+  description="Notes on building short atmospheric games and on the genres around them: PSX-style horror, anomaly detection games and how to read an itch.io page."
+  path="/journal/"
+  ogImage="/og/journal.jpg"
+  ogAlt="A dark bathroom with a human silhouette standing behind the sink."
+  jsonLd={[
+    linkList(
+      posts.map((post) => ({ name: post.data.title, href: `/journal/${post.id}/` })),
+      'Game Journal',
+    ),
+    breadcrumb([
+      { name: 'Home', href: '/' },
+      { name: 'Journal', href: '/journal/' },
+    ]),
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Journal</span>
+    </nav>
+
+    <header class="page-intro">
+      <h1>Game journal</h1>
+      <p class="lede">
+        Notes on building small, atmospheric games, and on the genres around them. Written while
+        making the games, not after reading about them.
+      </p>
+    </header>
+
+    <section class="section section--tight" aria-label="Articles">
+      <div class="journal-list">
+        {posts.map((post) => (
+          <article class="journal-row">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>
+              {fmt(post.data.date)}
+            </time>
+            <div>
+              <h2 class="journal-row__title">
+                <a href={`/journal/${post.id}/`}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

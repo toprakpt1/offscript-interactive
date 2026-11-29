@@ -1,0 +1,8 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import { gameBySlug } from '../../data/games';
+
+const game = gameBySlug('1mb')!;
+---
+
+<GameLayout game={game} />
