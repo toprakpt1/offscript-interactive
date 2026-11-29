@@ -124,6 +124,8 @@ table {
 }
 
 .section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
   padding-block: var(--space-20);
 }
 
@@ -967,6 +969,8 @@ table {
 }
 
 .game-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
   scroll-margin-top: 88px;
   padding-block: var(--space-14);
   border-top: 1px solid var(--line);
