@@ -9,7 +9,7 @@ export const SITE = {
   shortName: 'Offscript',
   url: 'https://offscript-interactive.netlify.app',
   description:
-    'Offscript Interactive is a solo game studio making short, atmospheric indie games: PSX-style psychological horror and anomaly detection games for Windows, Linux and Android.',
+    'Offscript Interactive is a solo game studio making short, atmospheric indie games and PSX-style horror assets: psychological horror games, anomaly detection games, and game-ready asset packs for Windows, Linux, Android, Godot, Unity, and Unreal.',
   lang: 'en',
   locale: 'en_US',
   developer: 'Toprak Talha Karcılar',

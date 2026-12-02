@@ -55,29 +55,45 @@ export const linkList = (items: { name: string; href: string }[], listName: stri
   })),
 });
 
-export const videoGame = (game: Game): Json => ({
-  '@context': 'https://schema.org',
-  '@type': 'VideoGame',
-  name: game.edition ? `${game.name} (${game.edition})` : game.name,
-  url: abs(gamePath(game)),
-  description: game.seoDescription,
-  image: [abs(`/og/${game.slug}.jpg`)],
-  genre: game.genre,
-  gamePlatform: game.platforms,
-  operatingSystem: game.platforms.join(', '),
-  applicationCategory: 'Game',
-  playMode: 'SinglePlayer',
-  inLanguage: 'en',
-  author: organization(),
-  publisher: organization(),
-  offers: {
-    '@type': 'Offer',
-    url: game.itchUrl,
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-  },
-});
+export const videoGame = (game: Game): Json => {
+  const name = game.edition ? `${game.name} (${game.edition})` : game.name;
+  const base: Json = {
+    '@context': 'https://schema.org',
+    name,
+    url: abs(gamePath(game)),
+    description: game.seoDescription,
+    image: [abs(`/og/${game.slug}.jpg`)],
+    inLanguage: 'en',
+    author: organization(),
+    publisher: organization(),
+    offers: {
+      '@type': 'Offer',
+      url: game.itchUrl,
+      price: game.price.startsWith('$') ? game.price.replace(/[^0-9.].*$/, '').replace('$', '') : '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    },
+  };
+
+  if (game.kind === 'asset') {
+    return {
+      ...base,
+      '@type': 'Product',
+      category: game.genre,
+      brand: organization(),
+    };
+  }
+
+  return {
+    ...base,
+    '@type': 'VideoGame',
+    genre: game.genre,
+    gamePlatform: game.platforms,
+    operatingSystem: game.platforms.join(', '),
+    applicationCategory: 'Game',
+    playMode: 'SinglePlayer',
+  };
+};
 
 export const breadcrumb = (items: { name: string; href: string }[]): Json => ({
   '@context': 'https://schema.org',

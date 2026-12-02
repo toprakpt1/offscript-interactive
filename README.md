@@ -1,8 +1,7 @@
 # Offscript Interactive
 
-The website for Offscript Interactive, a solo game studio. It is a small indie game
-catalogue built for search: three game landing pages, a game journal, and links out to
-itch.io.
+The website for Offscript Interactive, a solo game studio. It is a small indie catalogue
+built for search: game and asset landing pages, a game journal, and links out to itch.io.
 
 Live URL (after deploy): <https://offscript-interactive.netlify.app>
 
@@ -44,7 +43,7 @@ npm run preview    # serves dist/ on http://localhost:4321
 | `npm run build` | Builds the site. Runs `prebuild` first, which regenerates OG images, the hero crop and icons. |
 | `npm run preview` | Serves the built site locally. |
 | `npm run check` | Static audit of `dist/` — broken internal links, duplicate titles/descriptions, heading counts, image `alt`/dimensions, JSON-LD validity, sitemap coverage. |
-| `npm run assets` | Re-downloads the game artwork from the itch.io CDN into `src/assets/games/`. Only needed if an image is missing. |
+| `npm run assets` | Re-downloads game and asset artwork from the itch.io CDN into `src/assets/games/`. Only needed if an image is missing. |
 
 ---
 
@@ -56,7 +55,7 @@ src/
 ├─ data/games.ts         Every game: copy, features, controls, FAQ, screenshots
 ├─ content/journal/*.md  Articles (title, description, date, optional seoTitle + game)
 ├─ content.config.ts     Journal frontmatter schema
-├─ lib/schema.ts         JSON-LD builders (WebSite, VideoGame, Breadcrumb, Article, FAQ)
+├─ lib/schema.ts         JSON-LD builders (WebSite, VideoGame/Product, Breadcrumb, Article, FAQ)
 ├─ layouts/              BaseLayout, GameLayout, ArticleLayout
 ├─ components/           Seo, SiteHeader, SiteFooter, GameRow, ScreenshotGallery, Lightbox
 ├─ pages/
@@ -93,8 +92,8 @@ scripts/
    <GameLayout game={game} />
    ```
 
-That page automatically gets the hero, features, gallery, controls, FAQ, `VideoGame` and
-`BreadcrumbList` JSON-LD, and is added to the sitemap on the next build.
+That page automatically gets the hero, features, gallery, controls, FAQ, `VideoGame`/`Product`
+and `BreadcrumbList` JSON-LD, and is added to the sitemap on the next build.
 
 ### Adding an article
 
@@ -210,7 +209,8 @@ Run `npm run build` and drag the `dist` folder onto <https://app.netlify.com/dro
    value into `PUBLIC_GSC_VERIFICATION` on Netlify, or drop the provided
    `googleXXXXXXXX.html` file into `public/` and redeploy.
 3. In Search Console, submit `https://offscript-interactive.netlify.app/sitemap-index.xml`.
-4. Request indexing for `/`, `/games/the-taco/`, `/games/anomaly-shift/`, `/games/1mb/`.
+4. Request indexing for `/`, `/games/the-taco/`, `/games/anomaly-shift/`, `/games/1mb/`,
+   `/games/psx-horror-props-vol1-abandoned-motel/`.
 
 The site is *prepared* for indexing; it is not indexed until Google crawls it. Nothing in
 this project reports or guarantees rankings.
@@ -219,13 +219,13 @@ this project reports or guarantees rankings.
 
 ## What is implemented for SEO
 
-- Unique `<title>` and meta description on all 13 pages (checked by `npm run check`)
+- Unique `<title>` and meta description on all pages (checked by `npm run check`)
 - Canonical URLs, `index, follow, max-image-preview:large` (except the 404, which is `noindex`)
 - Open Graph + Twitter card metadata with 1200×630 images
 - One `<h1>` per page, descriptive `h2`/`h3` structure
 - Descriptive image `alt` text on every screenshot
-- JSON-LD: `WebSite` + `ItemList` (home), `VideoGame` + `BreadcrumbList` + `FAQPage`
-  (game pages), `Article` + `BreadcrumbList` (journal)
+- JSON-LD: `WebSite` + `ItemList` (home), `VideoGame`/`Product` + `BreadcrumbList` + `FAQPage`
+  (game and asset pages), `Article` + `BreadcrumbList` (journal)
 - `sitemap-index.xml` via `@astrojs/sitemap`, `robots.txt` with the sitemap directive
 - Clean URLs (`/games/the-taco/`), internal cross-linking between games and articles
 - Lazy loading + intrinsic `width`/`height` on every below-the-fold image

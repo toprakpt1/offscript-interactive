@@ -1,0 +1,8 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import { gameBySlug } from '../../data/games';
+
+const game = gameBySlug('psx-horror-props-vol1-abandoned-motel')!;
+---
+
+<GameLayout game={game} />

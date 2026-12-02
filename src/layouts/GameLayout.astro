@@ -25,6 +25,9 @@ const jsonLd = [
   ]),
   faqPage(game.faq),
 ];
+
+const controlsLabel = game.controlsLabel ?? 'Controls';
+const specsLabel = game.specsLabel ?? `${game.name} system requirements`;
 ---
 
 <BaseLayout
@@ -143,49 +146,53 @@ const jsonLd = [
       <ScreenshotGallery shots={game.screenshots} label={`${game.name} screenshots`} />
     </section>
 
-    <section class="game-section" aria-labelledby="controls-heading">
-      <div class="game-section__head">
-        <h2 id="controls-heading">Controls</h2>
-      </div>
-
-      <div class="detail-grid">
-        <div>
-          <table class="spec">
-            <caption class="sr-only">{game.name} keyboard and mouse controls</caption>
-            <tbody>
-              {game.controls.map(([key, action]) => (
-                <tr>
-                  <th scope="row">{key}</th>
-                  <td>{action}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    {(game.controls.length > 0 || game.specs || game.notice) && (
+      <section class="game-section" aria-labelledby="controls-heading">
+        <div class="game-section__head">
+          <h2 id="controls-heading">{controlsLabel}</h2>
         </div>
 
-        <div class="detail-grid__aside">
-          {game.specs && (
-            <table class="spec">
-              <caption class="sr-only">{game.name} system requirements</caption>
-              <tbody>
-                {game.specs.map(([key, value]) => (
-                  <tr>
-                    <th scope="row">{key}</th>
-                    <td>{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {game.notice && (
-            <div class="notice">
-              <h3>{game.notice.title}</h3>
-              <p>{game.notice.body}</p>
-            </div>
-          )}
+        <div class="detail-grid">
+          <div>
+            {game.controls.length > 0 && (
+              <table class="spec">
+                <caption class="sr-only">{game.name} {controlsLabel.toLowerCase()}</caption>
+                <tbody>
+                  {game.controls.map(([key, action]) => (
+                    <tr>
+                      <th scope="row">{key}</th>
+                      <td>{action}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div class="detail-grid__aside">
+            {game.specs && (
+              <table class="spec">
+                <caption class="sr-only">{specsLabel}</caption>
+                <tbody>
+                  {game.specs.map(([key, value]) => (
+                    <tr>
+                      <th scope="row">{key}</th>
+                      <td>{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {game.notice && (
+              <div class="notice">
+                <h3>{game.notice.title}</h3>
+                <p>{game.notice.body}</p>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <div class="buy">
       <div class="buy__text">
@@ -199,7 +206,7 @@ const jsonLd = [
         rel="noopener"
         data-goatcounter-click={`itch-${game.slug}`}
       >
-        Download on itch.io <span class="btn__arrow" aria-hidden="true">&#8599;</span>
+        {game.price === 'Name your own price' ? 'Download on itch.io' : 'Get it on itch.io'} <span class="btn__arrow" aria-hidden="true">&#8599;</span>
       </a>
     </div>
 
@@ -234,7 +241,7 @@ const jsonLd = [
 
     <section class="game-section" aria-labelledby="more-heading">
       <div class="game-section__head">
-        <h2 id="more-heading">More games</h2>
+        <h2 id="more-heading">More from Offscript</h2>
       </div>
       <div class="game-list">
         {others.map((entry) => <GameRow game={entry} />)}

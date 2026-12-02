@@ -42,6 +42,17 @@ const GAMES = [
       { file: '04-camera-prompt.png', url: 'aW1hZ2UvNTQzNzI1OC8zMjc2ODQzMC5wbmc=/original/Ou9h1R.png' },
     ],
   },
+  {
+    slug: 'psx-horror-props-vol1-abandoned-motel',
+    files: [
+      { file: 'cover.png', url: 'aW1nLzMzMTY4MjgwLmdpZg==/original/1hjrH3.gif', convert: 'gif-first-frame' },
+      { file: '01-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA0OS5wbmc=/original/tycchC.png' },
+      { file: '02-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1MS5wbmc=/original/TQ8L4Y.png' },
+      { file: '03-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1Mi5wbmc=/original/F1vo6P.png' },
+      { file: '04-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1MC5wbmc=/original/igqLHl.png' },
+      { file: '05-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1My5wbmc=/original/F1wp0Q.png' },
+    ],
+  },
 ];
 
 async function download(url, dest) {
@@ -69,10 +80,13 @@ for (const game of GAMES) {
     }
   }
 
-  for (const { file, url } of game.files) {
+  for (const { file, url, convert } of game.files) {
     const dest = path.join(dir, file);
     try {
-      await download(CDN + url, dest);
+      const buf = await download(CDN + url, dest);
+      if (convert === 'gif-first-frame') {
+        await sharp(buf, { page: 0 }).png().toFile(dest);
+      }
       const meta = await sharp(dest).metadata();
       const { size } = await stat(dest);
       report.push(

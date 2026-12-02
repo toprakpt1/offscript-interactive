@@ -19,6 +19,13 @@ import mbCorridor from '../assets/games/1mb/02-corridor.png';
 import mbBsod from '../assets/games/1mb/03-bsod.png';
 import mbCamera from '../assets/games/1mb/04-camera-prompt.png';
 
+import psxMotelCover from '../assets/games/psx-horror-props-vol1-abandoned-motel/cover.png';
+import psxMotelShot1 from '../assets/games/psx-horror-props-vol1-abandoned-motel/01-screenshot.png';
+import psxMotelShot2 from '../assets/games/psx-horror-props-vol1-abandoned-motel/02-screenshot.png';
+import psxMotelShot3 from '../assets/games/psx-horror-props-vol1-abandoned-motel/03-screenshot.png';
+import psxMotelShot4 from '../assets/games/psx-horror-props-vol1-abandoned-motel/04-screenshot.png';
+import psxMotelShot5 from '../assets/games/psx-horror-props-vol1-abandoned-motel/05-screenshot.png';
+
 export type Shot = { src: ImageMetadata; alt: string };
 export type Feature = { title: string; body: string };
 
@@ -27,6 +34,7 @@ export type Game = {
   index: string;
   name: string;
   edition?: string;
+  kind?: 'game' | 'asset';
   titleTag: string;
   genre: string;
   status: 'Released' | 'In development';
@@ -43,7 +51,9 @@ export type Game = {
   screenshots: Shot[];
   features: Feature[];
   controls: [string, string][];
+  controlsLabel?: string;
   specs?: [string, string][];
+  specsLabel?: string;
   notice?: { title: string; body: string };
   faq: { q: string; a: string }[];
   journal: { title: string; href: string }[];
@@ -393,6 +403,134 @@ export const GAMES: Game[] = [
       {
         q: 'Is it finished?',
         a: 'itch.io lists it as in development. The full run from the elevator to the south gate is playable, and the build is still being updated.',
+      },
+    ],
+    journal: [
+      { title: 'What makes a good PSX-style horror game?', href: '/journal/psx-style-horror-games/' },
+    ],
+  },
+
+  {
+    slug: 'psx-horror-props-vol1-abandoned-motel',
+    index: '04',
+    name: 'PSX Horror Props Vol.1',
+    edition: 'Abandoned Motel',
+    kind: 'asset',
+    titleTag: 'PSX Horror Props Vol.1 Abandoned Motel | Offscript Interactive',
+    genre: 'PSX horror asset pack',
+    status: 'Released',
+    platforms: ['Godot 4', 'Unity URP', 'Unreal Engine'],
+    price: '$1.99 or more',
+    engine: 'Engine-agnostic',
+    itchUrl: 'https://toprakpt1.itch.io/psx-horror-props-vol1-abandoned-motel',
+    tagline: '12 grimy, game-ready low-poly props for your PS1-style horror game.',
+    summary:
+      'A compact PSX horror prop pack with 12 abandoned motel assets, 128×128 textures, GLB/FBX/Blend files, and Godot and Unity shaders. Built for PS1-style horror games, game jams, and analog horror scenes.',
+    seoDescription:
+      'A PS1-style horror asset pack with 12 low-poly abandoned motel props, 128×128 textures, GLB/FBX/Blend files, and Godot 4 and Unity URP shaders.',
+    description: [
+      'PSX Horror Props Vol.1 – Abandoned Motel is a compact set of 12 low-poly props built for PS1-style horror: abandoned motels, roadside gas stations, backrooms, analog horror shorts, and game jams.',
+      'Every asset is finished for the PSX look — chunky silhouettes, flat shading, 128×128 textures with a 15-bit palette, and nearest-neighbour filtering. No 4K PBR clutter. Just drop them in and they fit the scene.',
+      'The pack includes GLB, FBX, and .blend files, a Godot 4 PSX shader, a Unity URP PSX shader, and a playable dressed motel room demo scene. All props use real-world scale, bottom-centre origins, and one material per asset so they are ready for fast prototyping and production use.',
+    ],
+    cover: {
+      src: psxMotelCover,
+      alt: 'PSX Horror Props Vol.1 Abandoned Motel cover showing a low-poly abandoned motel room with PS1-style textures.',
+    },
+    screenshots: [
+      {
+        src: psxMotelShot1,
+        alt: 'A dressed low-poly motel room scene from the PSX Horror Props Vol.1 Abandoned Motel asset pack.',
+      },
+      {
+        src: psxMotelShot2,
+        alt: 'A close view of PSX-style motel props with chunky silhouettes and 128×128 textures.',
+      },
+      {
+        src: psxMotelShot3,
+        alt: 'Low-poly abandoned motel props arranged in a PS1-style horror environment.',
+      },
+      {
+        src: psxMotelShot4,
+        alt: 'PSX horror prop pack assets including retro furniture and motel objects.',
+      },
+      {
+        src: psxMotelShot5,
+        alt: 'Game-ready PS1-style horror props displayed in an abandoned motel setting.',
+      },
+    ],
+    features: [
+      {
+        title: '12 motel props',
+        body: 'CRT TV, payphone, vending machine, motel bed, dumpster, oil barrel, cardboard box, wooden crate, suitcase, flashlight, motel key, and fire extinguisher.',
+      },
+      {
+        title: 'PSX-ready look',
+        body: 'Chunky silhouettes, flat shading, 128×128 albedo textures, 15-bit colour, and nearest-neighbour filtering for an authentic PS1 feel.',
+      },
+      {
+        title: 'Three file formats',
+        body: 'Includes GLB with embedded textures, FBX with a texture folder, and .blend source files.',
+      },
+      {
+        title: 'Godot 4 PSX shader',
+        body: 'Vertex snapping, UV stepping, Bayer dithering, and 5-bit colour controls for Godot 4 projects.',
+      },
+      {
+        title: 'Unity URP shader',
+        body: 'A matching PSX/Unlit shader setup for Unity URP projects.',
+      },
+      {
+        title: 'Playable demo scene',
+        body: 'A dressed motel room with wallpaper, tile floor, bare bulb, stains, and every interior prop placed.',
+      },
+      {
+        title: 'Game-ready setup',
+        body: 'Real-world scale, bottom-centre origins, one material per asset, and no heavy PBR texture sets.',
+      },
+      {
+        title: 'Commercial use allowed',
+        body: 'Use in personal and commercial games, including paid games. No attribution required. Do not resell or redistribute the asset files.',
+      },
+    ],
+    controls: [
+      ['GLB', 'Texture-embedded format for fast import into modern engines'],
+      ['FBX', 'Includes texture folder for Unity, Unreal, and DCC workflows'],
+      ['.blend', 'Source files for Blender editing and customization'],
+      ['Godot 4', 'Assign shaders/psx.gdshader and use nearest texture filtering'],
+      ['Unity URP', 'Use the PSX/Unlit shader with point-filtered textures'],
+      ['Unreal', 'Import FBX and set texture filtering to nearest'],
+    ],
+    controlsLabel: 'Formats & import',
+    specs: [
+      ['Props', '12 low-poly assets'],
+      ['Triangles', '700–2200 per asset'],
+      ['Texture', '128×128 albedo, nearest filter'],
+      ['Colour', '15-bit (5 bits per channel)'],
+      ['Scale', '1 unit = 1 metre'],
+      ['License', 'Commercial use allowed, no resale/redistribution'],
+    ],
+    specsLabel: 'Pack details',
+    faq: [
+      {
+        q: 'What is included in PSX Horror Props Vol.1 – Abandoned Motel?',
+        a: 'The pack includes 12 low-poly PSX-style motel props, GLB/FBX/.blend files, 128×128 textures, a Godot 4 PSX shader, a Unity URP shader, and a playable dressed motel room demo scene.',
+      },
+      {
+        q: 'Which engines are supported?',
+        a: 'The assets are engine-agnostic and can be used in Godot, Unity, Unreal Engine, Blender, and other 3D tools. The pack includes shader setup guidance for Godot 4, Unity URP, and Unreal.',
+      },
+      {
+        q: 'Can I use these PSX horror props in commercial games?',
+        a: 'Yes. You can use the assets in personal and commercial games, including paid games. Attribution is not required. You cannot resell or redistribute the asset files as an asset pack.',
+      },
+      {
+        q: 'Are the textures PBR?',
+        a: 'No. The pack is designed for the PS1 look: 128×128 albedo textures, flat shading, nearest-neighbour filtering, and a 15-bit colour style. There are no normal, metallic, or roughness maps.',
+      },
+      {
+        q: 'What kinds of projects is this pack good for?',
+        a: 'It is a good fit for PSX-style horror games, abandoned motel scenes, backrooms projects, liminal spaces, analog horror shorts, prototypes, and game jams.',
       },
     ],
     journal: [

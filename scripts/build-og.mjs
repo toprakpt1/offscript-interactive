@@ -16,6 +16,7 @@ const jobs = [
   { out: 'og/the-taco.jpg', from: 'the-taco/cover.png' },
   { out: 'og/anomaly-shift.jpg', from: 'anomaly-shift/cover.png' },
   { out: 'og/1mb.jpg', from: '1mb/cover.png' },
+  { out: 'og/psx-horror-props-vol1-abandoned-motel.jpg', from: 'psx-horror-props-vol1-abandoned-motel/01-screenshot.png' },
   { out: 'og/games.jpg', from: 'the-taco/02-stand-lit.png' },
   { out: 'og/journal.jpg', from: 'the-taco/03-customer.png' },
 ];
