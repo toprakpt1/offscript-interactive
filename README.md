@@ -16,7 +16,7 @@ Live URL (after deploy): <https://offscript-interactive.netlify.app>
 | **CSS** | Two hand-written stylesheets (`src/styles/tokens.css`, `src/styles/global.css`). No Tailwind, no CSS-in-JS. |
 | **Fonts** | Instrument Sans (variable), Instrument Serif Italic, IBM Plex Mono. Self-hosted from `public/fonts/`, latin subset only. |
 | **Images** | `astro:assets` + sharp. Source PNGs in `src/assets/`, optimised to WebP at several widths at build time. |
-| **Analytics** | GoatCounter, cookieless, live for site code `toprak`. |
+| **Analytics** | Umami Cloud, cookieless. Enabled only when `PUBLIC_UMAMI_WEBSITE_ID` is set in Netlify. |
 | **Hosting** | Netlify. Build command `npm run build`, publish directory `dist`. |
 
 ---
@@ -127,7 +127,7 @@ time estimate, and a related-articles sidebar.
 | `links.github` | set | Repository URL, shown in the footer. |
 | `links.email` | set | `offscriptinteractive@gmail.com` — used by the footer Contact link and the privacy page. |
 | `developer` | set | Shown on the About page. |
-| `analytics.goatcounterCode` | from env | See below. |
+| `analytics.umamiWebsiteId` | from env | See below. Empty by default; no analytics script is emitted until set. |
 | `verification.google` | from env | Search Console HTML tag value. |
 
 Setting these in `src/config.ts` is enough — every footer link renders conditionally, so an
@@ -146,34 +146,33 @@ Change both if you move to a custom domain, then rebuild. Nothing else hardcodes
 
 ## Analytics (visitor counts)
 
-Analytics are **enabled** with the GoatCounter site code `toprak`:
+Analytics use Umami Cloud (<https://cloud.umami.is>), emitted only when
+`PUBLIC_UMAMI_WEBSITE_ID` is set in Netlify:
 
 ```html
-<script data-goatcounter="https://toprak.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+<script async src="https://cloud.umami.is/script.js"
+        data-website-id="…"></script>
 ```
 
-- Dashboard: <https://toprak.goatcounter.com>
-- Every page loads `count.js` once, async, at the end of `<body>`.
-
-The code lives in `src/config.ts` (`analytics.goatcounterCode`) and can be overridden per
-environment with the Netlify variable `PUBLIC_GOATCOUNTER_CODE`. Set that variable to an empty
-string to remove the script from the HTML entirely.
+- The website ID lives in `src/config.ts` (`analytics.umamiWebsiteId`) and comes from the
+  Netlify variable `PUBLIC_UMAMI_WEBSITE_ID`. When it is empty (the default), no analytics
+  script is included in the HTML at all.
+- Setup: create the website at <https://cloud.umami.is>, copy its ID into Netlify, then
+  redeploy. Umami counts a view for every page load, so check the dashboard after deploying.
 
 The dashboard shows:
 
 - visitors and page views per day
 - top pages and referrers
 - countries and screen sizes
-- **outbound clicks to itch.io** — every game CTA carries `data-goatcounter-click`, so you
-  can see which game the traffic actually downloads
+- **outbound clicks to itch.io and to the live demo pages** — every game CTA carries
+  `data-umami-event="itch-click"` (with `data-umami-event-slug`), and the PSX pack's demo
+  links carry `data-umami-event="demo-click"`, so you can see which game or demo the traffic
+  actually goes to. Umami attributes a `data-umami-event-*` value as an event property when
+  it matches a configured event property name (e.g. `slug`); the click itself is always
+  counted as an event.
 
-GoatCounter sets no cookies and needs no consent banner. If the variable is unset, no
-analytics script is included in the HTML at all.
-
-Other privacy-friendly options if you prefer them: Umami Cloud, Cloudflare Web Analytics.
-If you switch, replace the snippet in `src/layouts/BaseLayout.astro` and update
-`src/pages/privacy.astro`.
+Umami sets no cookies and needs no consent banner.
 
 ---
 
@@ -187,7 +186,7 @@ If you switch, replace the snippet in `src/layouts/BaseLayout.astro` and update
    - Build command: `npm run build`
    - Publish directory: `dist`
    - Node: 22
-4. Deploy. Add `PUBLIC_GOATCOUNTER_CODE` if you want analytics.
+4. Deploy. Add `PUBLIC_UMAMI_WEBSITE_ID` if you want analytics.
 
 ### Option B — Netlify CLI
 
@@ -286,8 +285,9 @@ Netlify adds gzip/brotli and long-lived cache headers for `/_astro/*` and `/font
 
 ## Known limitations / next steps
 
-- Analytics is live under the GoatCounter code `toprak`. After the first deploy, load the site
-  once and check the dashboard at <https://toprak.goatcounter.com> shows a page view.
+- Analytics run on Umami Cloud once `PUBLIC_UMAMI_WEBSITE_ID` is set in Netlify. After
+  deploying with it set, load the site once and check the dashboard at
+  <https://cloud.umami.is> shows a page view.
 - Search Console verification and sitemap submission are manual, post-deploy steps.
 - Anomaly Shift and 1MB are listed as "In development" because that is their itch.io status.
   Update `status` in `src/data/games.ts` when they are released.

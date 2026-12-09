@@ -22,11 +22,12 @@ export const SITE = {
 
   analytics: {
     /**
-     * GoatCounter site code. The dashboard lives at https://<code>.goatcounter.com.
-     * Override with PUBLIC_GOATCOUNTER_CODE on Netlify; set it to an empty string
-     * to drop the script entirely.
+     * Umami Cloud website ID — dashboard at https://cloud.umami.is.
+     * Override with PUBLIC_UMAMI_WEBSITE_ID on Netlify; set it to an empty
+     * string to drop the script entirely.
      */
-    goatcounterCode: import.meta.env.PUBLIC_GOATCOUNTER_CODE ?? 'toprak',
+    umamiWebsiteId:
+      import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '826fe148-655a-4e4a-bada-9947f3bbc4bb',
   },
 
   verification: {

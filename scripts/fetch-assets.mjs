@@ -45,12 +45,13 @@ const GAMES = [
   {
     slug: 'psx-horror-props-vol1-abandoned-motel',
     files: [
-      { file: 'cover.png', url: 'aW1nLzMzMTY4MjgwLmdpZg==/original/1hjrH3.gif', convert: 'gif-first-frame' },
-      { file: '01-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA0OS5wbmc=/original/tycchC.png' },
-      { file: '02-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1MS5wbmc=/original/TQ8L4Y.png' },
-      { file: '03-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1Mi5wbmc=/original/F1vo6P.png' },
-      { file: '04-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1MC5wbmc=/original/igqLHl.png' },
-      { file: '05-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzE2OTA1My5wbmc=/original/F1wp0Q.png' },
+      { file: 'cover.png', url: 'aW1nLzMzNTU5OTQ1LmdpZg==/original/XM9Pca.gif', convert: 'gif-first-frame' },
+      { file: '01-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5My5wbmc=/original/zc%2FLRK.png' },
+      { file: '02-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5NC5wbmc=/original/W%2Bai2H.png' },
+      { file: '03-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5NS5wbmc=/original/I4lxTh.png' },
+      { file: '04-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5Ni5wbmc=/original/vyeGIu.png' },
+      { file: '05-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5Ny5wbmc=/original/dlWx1r.png' },
+      { file: '06-screenshot.png', url: 'aW1hZ2UvNTQ5OTQwMC8zMzU2MDA5OC5wbmc=/original/f2ln8d.png' },
     ],
   },
 ];

@@ -69,7 +69,7 @@ export const videoGame = (game: Game): Json => {
     offers: {
       '@type': 'Offer',
       url: game.itchUrl,
-      price: game.price.startsWith('$') ? game.price.replace(/[^0-9.].*$/, '').replace('$', '') : '0',
+      price: game.price.match(/[0-9]+(?:\.[0-9]+)?/)?.[0] ?? '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },

@@ -32,7 +32,7 @@ const {
   modifiedTime,
 } = Astro.props;
 
-const goatcounter = SITE.analytics.goatcounterCode;
+const umamiWebsiteId = SITE.analytics.umamiWebsiteId;
 ---
 
 <!doctype html>
@@ -62,12 +62,12 @@ const goatcounter = SITE.analytics.goatcounterCode;
     </main>
     <SiteFooter />
     {
-      goatcounter && (
+      umamiWebsiteId && (
         <script
           is:inline
-          async
-          data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}
-          src="https://gc.zgo.at/count.js"
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiWebsiteId}
         />
       )
     }
